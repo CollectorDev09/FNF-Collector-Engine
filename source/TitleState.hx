@@ -47,6 +47,7 @@ class TitleState extends MusicBeatState
 		#end
 
 		PlayerSettings.init();
+		Mods.init();
 
 		curWacky = FlxG.random.getObject(getIntroTextShit());
 

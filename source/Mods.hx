@@ -2,10 +2,13 @@ package;
 
 import openfl.Assets;
 import sys.FileSystem;
+import sys.io.File.*;
+import polymod.Polymod.Framework;
+import polymod.Polymod;
 
 class Mods
 {
-    public static var modFolders:Array<String> = [];
+    public static var mods:Array<String> = [];
 
     public static function init() 
     {
@@ -20,60 +23,25 @@ class Mods
 
     public static function loadMods()
     {
-        var modsDirectory = FileSystem.readDirectory('mods/');
+       	var modDir:String = './mods'; // change this if you prefer
+        // find mods inside of the mod folder you specified above
+        var modList = Polymod.scan({
+			modRoot: modDir
+		});
+        trace('mods found: ' + modList.length);
 
-        for (i=>item in modsDirectory)
-        {
-            if (FileSystem.isDirectory('mods/${modsDirectory[i]}'))
-            {
-                modFolders.push(item);
+		var modIDS:Array<String> = [];
+        // get the foldername of the mods polymod found and add them to the modIDS list
+		for (mod in modList)
+			if (mod != null)
+				modIDS.push(mod.id);
+  
+       //initialize polymod with our found mods
+		Polymod.init({
+			modRoot: modDir,
+			dirs: modIDS
+		});
 
-                if (!FileSystem.exists('mods/${modsDirectory[i]}/meta.json'))
-                {
-                    trace("WARNING: Mod has no metadata");
-                }
-            }
-        }
-
-        trace(modFolders);
-    }
-
-    public static function getModPath(path:String)
-    {
-        if (modFolders.length == 0 || !StringTools.startsWith(path, 'assets/')) return path;
-
-        for (mod in modFolders)
-        {
-            var modPath:String = StringTools.replace(path, 'assets/', 'mods/$mod/');
-            if (FileSystem.exists(modPath))
-            {
-                return modPath;
-            }
-        }
-
-        return path;
-    }
-
-    public static function appendText(text:String, path:String):String
-    {
-        if (modFolders.length == 0 || !StringTools.startsWith(path, 'assets/')) return text;
-
-        for (mod in modFolders)
-        {
-            var modPath:String = StringTools.replace(path, 'assets/', 'mods/$mod/_append/');
-            if (FileSystem.exists(modPath))
-            {
-                var append = Assets.getText('$modPath');
-                trace(modPath);
-                if (append != null)
-                {
-                    text += '\n${append}';
-                }
-            }
-        }
-
-        // trace(text);
-
-        return text;
+		trace(modIDS);
     }
 }

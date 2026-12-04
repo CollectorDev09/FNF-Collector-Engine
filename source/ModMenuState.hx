@@ -7,9 +7,9 @@ class ModMenuState extends MusicBeatState
     override public function create() 
     {
         text = new FlxText();
-        for (folder in Mods.modFolders)
+        for (mod in Mods.mods)
         {
-            text.text += '$folder\n';
+            text.text += '$mod\n';
         }
         text.setFormat("VCR OSD Mono", 32, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
         text.antialiasing = true;

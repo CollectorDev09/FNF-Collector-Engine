@@ -1,6 +1,9 @@
+package;
+
 import haxe.Json;
 import lime.utils.Assets;
 import sys.FileSystem;
+import openfl.media.Sound;
 
 using StringTools;
 
@@ -10,16 +13,7 @@ class Paths
 
     public static function getPath(key:String)
     {
-        var path:String = null;
-
-        if (Assets.exists('assets/$key'))
-        {
-            path = 'assets/$key';
-        }
-
-        path = Mods.getModPath('assets/$key');
-
-        return path;
+        return 'assets/$key';
     }
 
     public static function script(key:String)
@@ -33,7 +27,7 @@ class Paths
     }
 
     public static function sound(key:String)
-    {
+    {   
         return getPath('sounds/$key$soundExt');
     }
 

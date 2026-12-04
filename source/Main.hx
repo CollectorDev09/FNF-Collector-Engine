@@ -9,7 +9,6 @@ class Main extends Sprite
 	public function new()
 	{
 		super();
-		Mods.init();
 		
 		addChild(new FlxGame(0, 0, TitleState));
 

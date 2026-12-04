@@ -36,6 +36,18 @@
 			{
 				"name": "flixel-ui",
 				"version": "2.6.5"
+			},
+			{
+				"name": "polymod",
+				"link": "https://github.com/FunkinCrew/polymod.git"
+			},
+			{
+				"name": "thx.core",
+				"link": "https://github.com/fponticelli/thx.core.git"
+			},
+			{
+				"name": "jsonpath",
+				"link": "https://github.com/EliteMasterEric/jsonpath.git"
 			}
 		]
 	}
