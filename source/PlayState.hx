@@ -38,6 +38,11 @@ import lime.utils.Assets;
 import openfl.display.BlendMode;
 import openfl.display.StageQuality;
 import openfl.filters.ShaderFilter;
+import openfl.events.EventType;
+import openfl.events.KeyboardEvent;
+import openfl.ui.Keyboard;
+import flixel.input.keyboard.FlxKey;
+import flixel.FlxG.stage;
 
 using StringTools;
 
@@ -124,6 +129,9 @@ class PlayState extends MusicBeatState
 
 	override public function create()
 	{
+		stage.addEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+		stage.addEventListener(KeyboardEvent.KEY_UP, onKeyUp);
+
 		// var gameCam:FlxCamera = FlxG.camera;
 		camGame = new FlxCamera();
 		camHUD = new FlxCamera();
@@ -485,28 +493,32 @@ class PlayState extends MusicBeatState
 		{
 			defaultCamZoom = 0.9;
 			curStage = 'stage';
-			var bg:FlxSprite = new FlxSprite(-600, -200).loadGraphic('assets/images/stageback.png');
-			bg.antialiasing = true;
-			bg.scrollFactor.set(0.9, 0.9);
-			bg.active = false;
-			add(bg);
 
-			var stageFront:FlxSprite = new FlxSprite(-650, 600).loadGraphic('assets/images/stagefront.png');
-			stageFront.setGraphicSize(Std.int(stageFront.width * 1.1));
-			stageFront.updateHitbox();
-			stageFront.antialiasing = true;
-			stageFront.scrollFactor.set(0.9, 0.9);
-			stageFront.active = false;
-			add(stageFront);
+			var stageData = FunkinUtils.parseJSON(Paths.json('stages/$curStage'));
 
-			var stageCurtains:FlxSprite = new FlxSprite(-500, -300).loadGraphic('assets/images/stagecurtains.png');
-			stageCurtains.setGraphicSize(Std.int(stageCurtains.width * 0.9));
-			stageCurtains.updateHitbox();
-			stageCurtains.antialiasing = true;
-			stageCurtains.scrollFactor.set(1.3, 1.3);
-			stageCurtains.active = false;
+			trace(stageData.props);
 
-			add(stageCurtains);
+			for (i in 0...stageData.props.length)
+			{
+				var propData = stageData.props[i];
+				var propX = propData.position[0];
+				var propY = propData.position[1];
+				var antialias = !propData.isPixel;
+				var scrollX = propData.scroll[0];
+				var scrollY = propData.scroll[1];
+				var scaleX = propData.scale[0];
+				var scaleY = propData.scale[1];
+
+				var stageProp:FlxSprite = new FlxSprite(propX, propY);
+				stageProp.loadGraphic(Paths.image(propData.assetPath));
+
+				stageProp.scale.set(scaleX, scaleY);
+				stageProp.updateHitbox();
+
+				stageProp.antialiasing = antialias;
+				stageProp.scrollFactor.set(scrollX, scrollY);
+				add(stageProp);
+			}
 		}
 
 		var gfVersion:String = 'gf';
@@ -2361,4 +2373,20 @@ class PlayState extends MusicBeatState
 	}
 
 	var curLight:Int = 0;
+
+	override function destroy()
+	{
+		stage.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+		stage.removeEventListener(KeyboardEvent.KEY_UP, onKeyUp);
+	}
+
+	public function onKeyDown(e:KeyboardEvent):Void
+	{
+		
+	}
+
+	public function onKeyUp(e:KeyboardEvent):Void
+	{
+		
+	}
 }

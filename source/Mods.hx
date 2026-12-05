@@ -8,7 +8,7 @@ import polymod.Polymod;
 
 class Mods
 {
-    public static var mods:Array<String> = [];
+    public static var mods:Array<FunkinMod> = [];
 
     public static function init() 
     {
@@ -32,11 +32,15 @@ class Mods
 
 		var modIDS:Array<String> = [];
         // get the foldername of the mods polymod found and add them to the modIDS list
-		for (mod in modList)
+		for (i=>mod in modList)
 			if (mod != null)
 				modIDS.push(mod.id);
+            
+            // var MOD = new FunkinMod(modIDS[i]);
+            // mods.push(MOD);
+        trace(modList[0]);
   
-       //initialize polymod with our found mods
+        //initialize polymod with our found mods
 		Polymod.init({
 			modRoot: modDir,
 			dirs: modIDS

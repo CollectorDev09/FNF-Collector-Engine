@@ -167,7 +167,11 @@ class Note extends FlxSprite
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		updateNote();
+	}
 
+	public function updateNote()
+	{
 		if (mustPress)
 		{
 			// The * 0.5 us so that its easier to hit them too late, instead of too early

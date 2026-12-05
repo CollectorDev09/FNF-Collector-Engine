@@ -21,6 +21,11 @@ class Paths
         return getPath('scripts/$key.hx');
     }
 
+    public static function scriptedState(key:String)
+    {
+        return getPath('states/$key.hx');
+    }
+
     public static function song(key:String)
     {
         return getPath('songs/$key$soundExt');

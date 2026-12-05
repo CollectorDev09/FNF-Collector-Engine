@@ -60,7 +60,7 @@ class FPS_Mem extends TextField
 
 		addEventListener(Event.ENTER_FRAME, onEnter);
 
-		width = 150;
+		width = 300;
 
 		height = 70;
 
@@ -94,7 +94,7 @@ class FPS_Mem extends TextField
 
 		{	
 
-			text = "FPS: " + times.length + "\nMEM: " + mem + " MB\nMEM peak: " + memPeak + " MB";	
+			text = "FPS: " + times.length + " | MEM: " + mem + " MB | MEM peak: " + memPeak + " MB";	
 
 		}
 

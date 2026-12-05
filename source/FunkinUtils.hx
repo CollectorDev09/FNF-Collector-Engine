@@ -17,12 +17,6 @@ class FunkinUtils
         return text;
     }
 
-    public static function parseScript(path:String)
-    {
-        var text = Assets.getText('$path');
-        return text;
-    }
-
     public static function getAverage(array:Array<Float>) 
     {
         var sum:Float = 0;
@@ -37,8 +31,13 @@ class FunkinUtils
         return average;
     }
 
-    public static function playMenuSound(sound:String)
+    public static function playMenuSound(sound:String, volume:Float)
     {
-        FlxG.sound.play(Paths.sound('${sound}Menu'));
+        FlxG.sound.play(Paths.sound('${sound}Menu'), volume);
+    }
+
+    public static function readDirectory(directory:String)
+    {
+
     }
 }
