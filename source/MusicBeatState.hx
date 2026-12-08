@@ -47,6 +47,11 @@ class MusicBeatState extends FlxUIState
 			FlxG.fullscreen = !FlxG.fullscreen;
 		}
 
+		// if (FlxG.keys.justPressed.F5)
+		// {
+		// 	FlxG.resetState();
+		// }
+
 		super.update(elapsed);
 	}
 
