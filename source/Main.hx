@@ -10,7 +10,7 @@ class Main extends Sprite
 	{
 		super();
 		
-		addChild(new FlxGame(0, 0, TitleState));
+		addChild(new FlxGame(0, 0, PreloadingState));
 
 		#if !mobile
 		addChild(new FPS_Mem(10, 3, 0xFFFFFF));

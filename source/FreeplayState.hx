@@ -58,6 +58,9 @@ class FreeplayState extends MusicBeatState
 			songText.isMenuItem = true;
 			songText.targetY = i;
 			grpSongs.add(songText);
+
+			FlxG.sound.cache(Paths.getInst(songs[i].toLowerCase()));
+            trace('song cached: ${songs[i]}');
 			// songText.x += 40;
 			// DONT PUT X IN THE FIRST PARAMETER OF new ALPHABET() !!
 			// songText.screenCenter(X);
