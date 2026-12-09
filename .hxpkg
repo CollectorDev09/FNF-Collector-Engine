@@ -52,6 +52,9 @@
 			{
 				"name": "thx.semver",
 				"version": "0.2.2"
+			},
+			{
+				"name": "jsonpatch"
 			}
 		]
 	}
