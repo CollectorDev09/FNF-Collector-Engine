@@ -70,6 +70,7 @@ class ScriptedState extends MusicBeatState
         state.set("Application", lime.app.Application);
 
         // Flixel related stuff
+        state.set("add", add);
         state.set("FlxG", flixel.FlxG);
         state.set("FlxSprite", flixel.FlxSprite);
         state.set("FlxBasic", flixel.FlxBasic);
