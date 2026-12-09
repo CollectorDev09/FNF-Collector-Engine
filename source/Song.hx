@@ -4,6 +4,7 @@ import Section.SwagSection;
 import haxe.Json;
 import haxe.format.JsonParser;
 import lime.utils.Assets;
+import FunkinUtils.*;
 
 using StringTools;
 
@@ -38,6 +39,7 @@ class Song
 		this.bpm = bpm;
 	}
 
+	// This function is supposed to prevent the json file from having a bunch of weird symbols at the end when it's parsed I guess??
 	public static function loadFromJson(jsonInput:String, ?folder:String):SwagSong
 	{
 		var rawJson = Assets.getText(Paths.json('songs/' + folder.toLowerCase() + '/' + jsonInput.toLowerCase())).trim();

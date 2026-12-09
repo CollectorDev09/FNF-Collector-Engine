@@ -271,7 +271,8 @@ class PlayState extends MusicBeatState
 		add(healthBar);
 
 		scoreTxt = new FlxText(healthBarBG.x + healthBarBG.width - 190, healthBarBG.y + 30, 0, "", 20);
-		scoreTxt.setFormat("assets/fonts/vcr.ttf", 16, FlxColor.WHITE, RIGHT);
+		scoreTxt.setFormat("assets/fonts/vcr.ttf", 16, FlxColor.WHITE, RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		scoreTxt.antialiasing = true;
 		scoreTxt.scrollFactor.set();
 		add(scoreTxt);
 
@@ -484,6 +485,7 @@ class PlayState extends MusicBeatState
 					FlxG.sound.play('assets/sounds/intro3' + altSuffix + TitleState.soundExt, 0.6);
 				case 1:
 					var ready:FlxSprite = new FlxSprite().loadGraphic('assets/images/' + introAlts[0]);
+					ready.camera = camHUD;
 					ready.scrollFactor.set();
 					ready.updateHitbox();
 
@@ -499,6 +501,7 @@ class PlayState extends MusicBeatState
 					FlxG.sound.play('assets/sounds/intro2' + altSuffix + TitleState.soundExt, 0.6);
 				case 2:
 					var set:FlxSprite = new FlxSprite().loadGraphic('assets/images/' + introAlts[1]);
+					set.camera = camHUD;
 					set.scrollFactor.set();
 
 					set.screenCenter();
@@ -514,6 +517,7 @@ class PlayState extends MusicBeatState
 				case 3:
 					var go:FlxSprite = new FlxSprite().loadGraphic('assets/images/' + introAlts[2]);
 					go.scrollFactor.set();
+					go.camera = camHUD;
 
 					go.updateHitbox();
 
