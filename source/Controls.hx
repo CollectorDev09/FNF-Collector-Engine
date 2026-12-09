@@ -472,6 +472,7 @@ class Controls extends FlxActionSet
 
 	inline static function addKeys(action:FlxActionDigital, keys:Array<FlxKey>, state:FlxInputState)
 	{
+		trace('$action: $keys');
 		for (key in keys)
 			action.addKey(key, state);
 	}

@@ -20,11 +20,12 @@ class OptionsMenu extends MusicBeatState
 	var controlsStrings:Array<String> = [];
 
 	private var grpControls:FlxTypedGroup<Alphabet>;
+	var fpsControl:Alphabet;
 
 	override function create()
 	{
 		var menuBG:FlxSprite = new FlxSprite().loadGraphic('assets/images/menuDesat.png');
-		controlsStrings = CoolUtil.coolTextFile('assets/data/controls.txt');
+		controlsStrings = CoolUtil.coolTextFile('controls');
 		menuBG.color = 0xFFea71fd;
 		menuBG.setGraphicSize(Std.int(menuBG.width * 1.1));
 		menuBG.updateHitbox();
@@ -32,20 +33,10 @@ class OptionsMenu extends MusicBeatState
 		menuBG.antialiasing = true;
 		add(menuBG);
 
-		grpControls = new FlxTypedGroup<Alphabet>();
-		add(grpControls);
+		fpsControl = new Alphabet(0, 70 + 30, 'FPS: ${FlxG.drawFramerate}', false, false);
+		fpsControl.isMenuItem = true;
 
-		for (i in 0...controlsStrings.length)
-		{
-			if (controlsStrings[i].indexOf('set') != -1)
-			{
-				var controlLabel:Alphabet = new Alphabet(0, (70 * i) + 30, controlsStrings[i].substring(3) + ': ' + controlsStrings[i + 1], true, false);
-				controlLabel.isMenuItem = true;
-				controlLabel.targetY = i;
-				grpControls.add(controlLabel);
-			}
-			// DONT PUT X IN THE FIRST PARAMETER OF new ALPHABET() !!
-		}
+		add(fpsControl);
 
 		super.create();
 	}
@@ -54,71 +45,23 @@ class OptionsMenu extends MusicBeatState
 	{
 		super.update(elapsed);
 
-		if (controls.ACCEPT)
+		if (controls.BACK)
+			FlxG.switchState(new MainMenuState());
+		
+		if (controls.LEFT_P)
 		{
-			changeBinding();
+			if (FlxG.updateFramerate >= 40)
+				FlxG.updateFramerate -= 10;
+			FlxG.drawFramerate = FlxG.updateFramerate;
 		}
 
-		if (isSettingControl)
-			waitingInput();
-		else
+		if (controls.RIGHT_P)
 		{
-			if (controls.BACK)
-				FlxG.switchState(new MainMenuState());
-			if (controls.UP_P)
-				changeSelection(-1);
-			if (controls.DOWN_P)
-				changeSelection(1);
+			if (FlxG.updateFramerate <= 230)
+				FlxG.updateFramerate += 10;
+			FlxG.drawFramerate = FlxG.updateFramerate;
 		}
-	}
 
-	function waitingInput():Void
-	{
-		if (FlxG.keys.getIsDown().length > 0)
-		{
-			PlayerSettings.player1.controls.replaceBinding(Control.LEFT, Keys, FlxG.keys.getIsDown()[0].ID, null);
-		}
-		// PlayerSettings.player1.controls.replaceBinding(Control)
-	}
-
-	var isSettingControl:Bool = false;
-
-	function changeBinding():Void
-	{
-		if (!isSettingControl)
-		{
-			isSettingControl = true;
-		}
-	}
-
-	function changeSelection(change:Int = 0)
-	{
-		FlxG.sound.play('assets/sounds/scrollMenu' + TitleState.soundExt, 0.4);
-
-		curSelected += change;
-
-		if (curSelected < 0)
-			curSelected = grpControls.length - 1;
-		if (curSelected >= grpControls.length)
-			curSelected = 0;
-
-		// selector.y = (70 * curSelected) + 30;
-
-		var bullShit:Int = 0;
-
-		for (item in grpControls.members)
-		{
-			item.targetY = bullShit - curSelected;
-			bullShit++;
-
-			item.alpha = 0.6;
-			// item.setGraphicSize(Std.int(item.width * 0.8));
-
-			if (item.targetY == 0)
-			{
-				item.alpha = 1;
-				// item.setGraphicSize(Std.int(item.width));
-			}
-		}
+		fpsControl.text = 'FPS: ${FlxG.drawFramerate}';
 	}
 }

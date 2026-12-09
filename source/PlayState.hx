@@ -778,9 +778,9 @@ class PlayState extends MusicBeatState
 
 	override public function update(elapsed:Float)
 	{
-		#if !debug
-		perfectMode = false;
-		#end
+		// #if !debug
+		// perfectMode = false;
+		// #end
 
 		if (FlxG.keys.justPressed.NINE)
 		{
@@ -1725,7 +1725,8 @@ class PlayState extends MusicBeatState
 
 	public function onKeyDown(e:KeyboardEvent):Void
 	{
-		
+		if (!inCutscene)
+			keyShit();
 	}
 
 	public function onKeyUp(e:KeyboardEvent):Void
